@@ -6,7 +6,7 @@ We considered triggering the refresh from GitHub Actions on a schedule, calling 
 
 Decision: a second Railway service, `cornell-dining-planner-refresh`, in the same project/environment as `cornell-dining-planner`, connected to the same GitHub repo and the same `backend/Dockerfile` — no new build config, no dependency drift between "the API" and "the scraper," since it's the same image. It differs only in:
 
-- **Start Command**: `sh scripts/refresh_production_menus.sh` (new — runs the same three jobs, in the same order, that `scripts/daily_refresh.sh` already documents the ordering contract for, minus the `docker compose up -d` / `.venv` bits that only make sense on a local Mac).
+- **Start Command**: `sh scripts/refresh_production_menus.sh` (in the repo at `backend/scripts/`, since the image is built from `backend/`; new — runs the same three jobs, in the same order, that `scripts/daily_refresh.sh` already documents the ordering contract for, minus the `docker compose up -d` / `.venv` bits that only make sense on a local Mac).
 - **Cron Schedule**: `0 9,15 * * *` (UTC; ~5am/11am Eastern during EDT). Two chances a day for the same reason `com.cornell-dining-planner.daily-refresh.plist` already gives three chances locally — every job in the pipeline is idempotent (docs/adr/0002, 0003, 0017), so a redundant run costs nothing beyond a few no-op DB queries and some wasted USDA/LLM calls on items that turn out to already be enriched.
 - **Variables**: reference the existing secrets via Railway's `${{ServiceName.VAR}}` syntax (`DATABASE_URL` from the Postgres service, `USDA_API_KEY`/`ANTHROPIC_API_KEY` from `cornell-dining-planner`) rather than duplicating them onto a second service that would then need to be kept in sync by hand.
 
