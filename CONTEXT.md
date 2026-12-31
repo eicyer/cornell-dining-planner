@@ -1,6 +1,6 @@
-# Cornell Meal Planner
+# Cornell Dining
 
-Helps Cornell students plan meals in dining halls that fit their diet, using real dining-hall menu data plus estimated nutrition, so they don't have to manually copy-paste menus into an LLM or make spontaneous, decision-fatigued choices.
+A food diary for Cornell's dining halls: students log what they ate from real menu data plus estimated nutrition, against a daily calorie and macro budget. Suggesting meals that fit their diet is a secondary feature (see [[0027-crafted-meals-in-a-tracking-first-app]]).
 
 ## Language
 
