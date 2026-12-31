@@ -15,7 +15,7 @@ Backend (`cd backend`, `source .venv/bin/activate`):
 docker compose up -d                    # Postgres, from repo root
 alembic upgrade head                    # after any model change
 uvicorn app.main:app --port 8001 --reload
-python -m pytest tests/ -v              # full suite (CI only gates on tests/security/, see .github/workflows/ci.yml)
+python -m pytest tests/ -v              # full suite, same as CI
 ```
 Testing auth-required endpoints (`/preferences`, `/menus/today/crafted`) without real OAuth: override `get_current_user` on a `TestClient` — don't try to go through real login. Exact pattern is in `README.md` under "Local dev setup".
 

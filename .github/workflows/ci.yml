@@ -39,8 +39,8 @@ jobs:
         run: pip install --require-hashes -r requirements-dev.txt
       - name: Run migrations
         run: alembic upgrade head
-      - name: Run security regression tests
-        run: python -m pytest tests/security/ -v
+      - name: Run backend tests
+        run: python -m pytest tests/ -v
       - name: pip-audit
         run: pip install pip-audit && pip-audit -r requirements.txt
 
