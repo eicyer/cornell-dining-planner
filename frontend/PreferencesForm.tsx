@@ -2,12 +2,10 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import {
   ACTIVITY_LEVELS,
-  ActivityLevel,
   ALLERGENS,
   DIET_TAGS,
   EATING_STYLES,
   HEALTH_GOALS,
-  HealthGoal,
   MACRO_STYLES,
   MacroStyle,
   Preferences,

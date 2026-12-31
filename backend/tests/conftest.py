@@ -16,8 +16,7 @@ ALLOWED_ORIGIN = settings.cors_origins[0]
 @pytest.fixture
 def client():
     # base_url="http://localhost" satisfies TrustedHostMiddleware (default
-    # TestClient host "testserver" would otherwise be rejected — that
-    # rejection is itself covered by test_trusted_host.py).
+    # TestClient host "testserver" would otherwise be rejected).
     with TestClient(app, base_url="http://localhost") as c:
         yield c
     app.dependency_overrides.clear()
